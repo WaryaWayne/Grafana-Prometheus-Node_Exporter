@@ -1,0 +1,23 @@
+[Unit]
+Description=Prometheus Node Exporter
+After=network.target
+
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+ExecStart=/usr/local/bin/node_exporter \
+  --collector.systemd \
+  --collector.hwmon \
+  --collector.timex \
+  --collector.interrupts \
+  --collector.bcache \
+  --collector.filesystem \
+  --collector.cpu \
+  --collector.meminfo \
+  --collector.netdev \
+  --collector.diskstats
+#ExecStart=/usr/local/bin/node_exporter
+
+[Install]
+WantedBy=multi-user.target
