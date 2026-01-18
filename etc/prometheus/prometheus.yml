@@ -36,3 +36,16 @@ scrape_configs:
       - targets: ["localhost:9100"]
         labels:
           app: "node_exporter"
+          
+  - job_name: "nginx"
+    static_configs:
+      - targets: ["localhost:9113"]
+        labels:
+          app: "nginx_exporter"
+          
+          
+  - job_name: "mtail"
+    static_configs:
+      - targets: ["localhost:3903"]
+        labels:
+          app: "mtail_log_exporter"

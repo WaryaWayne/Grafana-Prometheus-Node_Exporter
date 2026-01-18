@@ -1,0 +1,12 @@
+# Nginx JSON access log parser using regex
+counter nginx_http_requests_total by status, method, host
+counter nginx_http_request_bytes_total by host
+counter nginx_http_response_bytes_total by host
+histogram nginx_http_request_duration_seconds buckets 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10 by status, method, host
+
+/"request_method":"(?P<method>[A-Z]+)".*"status":(?P<status>\d+).*"server_name":"(?P<host>[^"]+)".*"request_time":(?P<request_time>[\d.]+).*"body_bytes_sent":(?P<body_bytes>\d+).*"request_length":(?P<request_length>\d+)/ {
+  nginx_http_requests_total[$status][$method][$host]++
+  nginx_http_request_duration_seconds[$status][$method][$host] = float($request_time)
+  nginx_http_response_bytes_total[$host] += int($body_bytes)
+  nginx_http_request_bytes_total[$host] += int($request_length)
+}

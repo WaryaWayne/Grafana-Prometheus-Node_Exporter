@@ -1,0 +1,20 @@
+[Unit]
+Description=mtail log processor
+Documentation=https://github.com/google/mtail
+After=network.target
+
+[Service]
+Type=simple
+Group=mtail
+User=mtail
+ExecStart=/usr/local/bin/mtail \
+  --progs /etc/mtail \
+  --logs /var/log/nginx/access.log.json \
+  --logs /var/log/nginx/error.log \
+  --port 3903 \
+  --logtostderr
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

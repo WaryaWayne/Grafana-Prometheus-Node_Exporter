@@ -1,0 +1,7 @@
+# Nginx error log parser
+counter nginx_error_total by level
+
+# Standard nginx error format: 2025/10/26 14:34:37 [error] 12345#0: *1 message
+/^(?P<timestamp>\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) \[(?P<level>\w+)\]/ {
+  nginx_error_total[$level]++
+}
